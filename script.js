@@ -100,6 +100,7 @@ function consumeSpinCost() {
     game.mochiDama = units * perThousand - shortfall;
   }
   recordSlump();
+  Complete.update();
 }
 
 function addBalls(n) {
@@ -407,6 +408,7 @@ function handleTaiten() {
 }
 
 function resetGame() {
+  Complete.reset();
   game.state = 'normal_idle';
   game.mode = 'normal';
   game.rentalRate = DEFAULT_RENTAL_RATE;
@@ -539,6 +541,7 @@ function render() {
   renderHitGraph();
   document.getElementById('sword-drive-overlay').style.display = game.state === 'sword_drive_blackout' ? 'block' : 'none';
   renderSlumpGraph();
+  Complete.update();
 }
 
 function handleToggleDetails() {
@@ -890,3 +893,9 @@ function runFastSkip(o) {
   };
   requestAnimationFrame(tick);
 }
+
+// コンプリート機能：差玉（実質）= 持ち玉 − 投資した玉
+Complete.setup({
+  getDiff: () => game.mochiDama - game.toushi / game.rentalRate,
+  onRestart: () => resetGame(),
+});
