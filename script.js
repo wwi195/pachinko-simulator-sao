@@ -897,5 +897,7 @@ function runFastSkip(o) {
 // コンプリート機能：差玉（実質）= 持ち玉 − 投資した玉
 Complete.setup({
   getDiff: () => game.mochiDama - game.toushi / game.rentalRate,
+  onResult: () => handleTaiten(),
+  adjust: n => { game.mochiDama -= n; render(); },
   onRestart: () => resetGame(),
 });
